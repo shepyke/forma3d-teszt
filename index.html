@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1E3A34">
+
+  <title>Egyedi szobor fotó alapján, 3D nyomtatva | Emlék3D</title>
+  <meta name="description" content="Küldj egy fotót, és 1 munkanapon belül megmutatjuk a szobrod látványtervét. Csak akkor fizetsz, ha tetszik. Egyszínű, 15 cm, 14 900 Ft-tól.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:site_name" content="Emlék3D">
+  <meta property="og:title" content="Egyedi szobor fotó alapján, 3D nyomtatva | Emlék3D">
+  <meta property="og:description" content="Küldj egy fotót, és 1 munkanapon belül megmutatjuk a szobrod látványtervét. Csak akkor fizetsz, ha tetszik.">
+
+  <link rel="icon" href="ikon.svg" type="image/svg+xml">
+  <link rel="icon" href="ikon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="ikon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fal: { DEFAULT: '#1E3A34', sotet: '#152B26' },
+            gipsz: '#F6F1E6',
+            rez: { DEFAULT: '#C9A35B', vilagos: '#D8B672' },
+            bordo: '#4A1D2A',
+            zsalya: '#DCE6E1',
+            paper: '#F5F3ED',
+            ink: '#1F2B28',
+            accent: { DEFAULT: '#1E3A34', dark: '#152B26' },
+            plinth: '#E7E5DE',
+            line: '#D3D0C6'
+          },
+          fontFamily: {
+            display: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Instrument Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* A ragadós fejléc ne takarja el a szekciócímet horgonyra ugráskor */
+    [id] { scroll-margin-top: 6.5rem; }
+    html { scroll-behavior: smooth; }
+    [hidden] { display: none !important; }
+
+    /* Látható fókuszjelzés mindenhol */
+    :focus-visible { outline: 2px solid #1E3A34; outline-offset: 3px; border-radius: 2px; }
+    /* sötét háttéren világos a fókuszjelzés */
+    .sotet :focus-visible, .sotet:focus-visible { outline-color: #F6F1E6; }
+
+    /* Választókártyák: a kiválasztott állapotot a szegély és a háttér jelzi */
+    .valaszto { position: relative; display: flex; align-items: flex-start; gap: .75rem; min-height: 44px;
+      padding: .875rem 1rem; border: 1px solid #D3D0C6; border-radius: 2px; background: #fff; cursor: pointer;
+      transition: border-color .2s ease, background-color .2s ease; }
+    .valaszto:hover { border-color: #A8A29E; }
+    .valaszto:has(input:checked) { border-color: #1E3A34; background: #F1F5F2; box-shadow: inset 0 0 0 1px #1E3A34; }
+    .valaszto:has(input:focus-visible) { outline: 2px solid #1E3A34; outline-offset: 3px; }
+    .valaszto:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+    .valaszto input { margin-top: .2rem; width: 1.125rem; height: 1.125rem; accent-color: #1E3A34; flex: none; }
+
+    .mezo { width: 100%; min-height: 48px; padding: .75rem .875rem; border: 1px solid #A8A29E; border-radius: 2px;
+      background: #fff; color: #1F2B28; transition: border-color .2s ease; }
+    .mezo:hover { border-color: #57534E; }
+    .mezo[aria-invalid="true"] { border-color: #B91C1C; box-shadow: inset 0 0 0 1px #B91C1C; }
+    .hiba { margin-top: .375rem; color: #B91C1C; font-size: .875rem; line-height: 1.4; }
+
+    /* Litofán: lekapcsolva fehér dombormű, felkapcsolva meleg fénnyel átvilágított kép */
+    .lito .l-feny { opacity: 0; transition: opacity .3s ease; }
+    .lito .l-r { fill: #F2EFEA; stroke: #DCD6CC; stroke-width: 1.2; transition: fill .3s ease, stroke .3s ease; }
+    .lito .l-keret { transition: filter .3s ease; }
+    .lito.be .l-feny { opacity: 1; }
+    .lito.be .l-r { stroke: transparent; }
+    .lito.be .l-1 { fill: rgba(120, 62, 12, .16); }
+    .lito.be .l-2 { fill: rgba(110, 54, 10, .34); }
+    .lito.be .l-3 { fill: rgba(92, 44, 8, .52); }
+    .lito.be .l-4 { fill: rgba(70, 32, 6, .74); }
+    .lito.be .l-5 { fill: rgba(48, 22, 4, .9); }
+    .lito.be .l-keret { filter: drop-shadow(0 0 28px rgba(245, 180, 90, .55)); }
+    .kapcsolo-gomb { transition: background-color .25s ease; }
+    .kapcsolo-gomb span { transition: transform .25s ease; }
+    .kapcsolo-gomb[aria-checked="true"] { background: #B8892F; }
+    .kapcsolo-gomb[aria-checked="true"] span { transform: translateX(1.5rem); }
+
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details .jel { transition: transform .2s ease; }
+    details[open] .jel { transform: rotate(45deg); }
+
+    /* Galéria: reflektorfény a zöld falon, a szobor árnyéka, múzeumi tárgyfelirat */
+    .reflektor { background-image: radial-gradient(62% 62% at 38% 42%, rgba(255, 240, 205, .24), transparent 72%); }
+    .reflektor-kozep { background-image: radial-gradient(64% 58% at 50% 50%, rgba(255, 240, 205, .22), transparent 74%); }
+    .arny { filter: drop-shadow(12px 7px 10px rgba(0, 0, 0, .38)); }
+    .arny-vilagos { filter: drop-shadow(8px 5px 7px rgba(30, 40, 35, .28)); }
+    .tabla { position: absolute; right: 0; bottom: 9%; width: min(12.5rem, 42%); padding: 14px 16px 15px; background: #FBF8F1; color: #24312E; font-size: .8125rem; line-height: 1.5; box-shadow: 0 10px 22px rgba(0, 0, 0, .25); }
+    .tabla b { display: block; margin-bottom: 4px; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.25rem; line-height: 1.15; }
+
+    .toltes { animation: forog .8s linear infinite; }
+    @keyframes forog { to { transform: rotate(360deg); } }
+
+    /* Csökkentett mozgás: minden átmenet és animáció kikapcsol */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+
+</head>
+
+<body class="bg-paper text-ink font-sans antialiased">
+  <p class="bg-[#C9A35B] text-[#1B1407] text-sm text-center px-4 py-2"><strong>Tesztváltozat.</strong> A rendelés nem megy el, a feltöltött fotó a készülékeden marad.</p>
+
+  <a href="#tartalom" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:text-paper focus:px-4 focus:py-3 focus:rounded">Ugrás a tartalomra</a>
+
+  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="retegek" width="6" height="5" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0.5" x2="6" y2="0.5" stroke="#8A8378" stroke-opacity=".15" stroke-width="1"/>
+      </pattern>
+      <linearGradient id="lito-meleg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFF1D2"/>
+        <stop offset="1" stop-color="#F3BE6C"/>
+      </linearGradient>
+      <linearGradient id="gipsz" x1="0" x2="1">
+        <stop offset="0" stop-color="#FDFAF2"/><stop offset=".55" stop-color="#EFE9DC"/><stop offset="1" stop-color="#CBC3B1"/>
+      </linearGradient>
+      <linearGradient id="gipsz-alak" gradientUnits="userSpaceOnUse" x1="36" x2="166" y1="0" y2="0">
+        <stop offset="0" stop-color="#FDFAF2"/><stop offset=".55" stop-color="#EFE9DC"/><stop offset="1" stop-color="#CBC3B1"/>
+      </linearGradient>
+      <linearGradient id="arnyalas" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".28"/>
+      </linearGradient>
+      <symbol id="mell-hosszu" viewBox="0 0 200 230">
+        <path d="M60 104 C52 56 82 40 106 44 C134 48 144 72 138 104 C142 132 138 152 132 164 L70 164 C62 148 58 126 60 104 Z"/>
+        <path d="M38 208 C38 170 64 156 100 156 C136 156 162 170 162 208 Z"/>
+        <ellipse cx="100" cy="96" rx="34" ry="42"/>
+      </symbol>
+      <symbol id="alak-mell" viewBox="0 0 200 230">
+        <path d="M38 208 C38 170 64 156 100 156 C136 156 162 170 162 208 Z"/>
+        <rect x="87" y="128" width="26" height="36"/>
+        <ellipse cx="100" cy="96" rx="34" ry="42"/>
+        <ellipse cx="135" cy="101" rx="5" ry="9"/>
+      </symbol>
+      <symbol id="haj-mell" viewBox="0 0 200 230">
+        <path d="M66 98 C60 60 82 46 104 48 C130 50 140 72 135 100 C129 82 116 71 100 71 C85 71 72 82 66 98 Z"/>
+      </symbol>
+      <symbol id="alak-kutya" viewBox="0 0 200 230">
+        <path d="M66 208 C58 172 66 134 94 120 L90 88 C88 70 99 58 116 58 C134 58 146 69 150 84 L165 92 C170 96 167 105 159 105 L146 105 C144 121 140 130 131 138 C140 162 140 186 136 208 Z"/>
+        <path d="M68 204 C48 200 42 180 50 166 C54 176 60 184 70 188 Z"/>
+      </symbol>
+      <symbol id="ful-kutya" viewBox="0 0 200 230">
+        <path d="M100 62 C89 70 87 92 96 102 C105 93 107 75 100 62 Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="sotet sticky top-0 z-40 bg-fal text-gipsz border-b border-white/10">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 flex items-center justify-between h-16">
+      <a href="#teteje" class="font-display text-[1.75rem] leading-none min-h-[44px] flex items-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -1084 6676.3 1124" role="img" aria-label="Emlék3D" class="h-7 w-auto"><g transform="translate(-142.1 -1365.2) scale(12.3550)"><path d="M27 35.5 H17 a5.5 5.5 0 0 0 -5.5 5.5 V105 a5.5 5.5 0 0 0 5.5 5.5 H83 a5.5 5.5 0 0 0 5.5 -5.5 V41 a5.5 5.5 0 0 0 -5.5 -5.5 H73 V40.5 H83 a.5 .5 0 0 1 .5 .5 V105 a.5 .5 0 0 1 -.5 .5 H17 a.5 .5 0 0 1 -.5 -.5 V41 a.5 .5 0 0 1 .5 -.5 H27 Z" fill="#C9A35B"/><g fill="#F6F1E6"><circle cx="50" cy="38" r="12"/><path d="M28 105.5 C28 76 38 56 50 56 C62 56 72 76 72 105.5 Z"/></g></g><g transform="translate(1249.3 0)"><path d="M62 0V-720H192V0ZM124 0V-102.7H580V0ZM124 -319.7V-421H544.7V-319.7ZM124 -617.3V-720H569.3V-617.3ZM782 0V-720H984L1204 -26H1133.3L1352.7 -720H1556V0H1427.7V-677H1448.7L1235 0H1096.3L884 -671H904.3V0ZM1770 0V-720H1900V0ZM1832 0V-102.7H2254V0ZM2449 0V-720H2579V0ZM2511 0V-102.7H2967V0ZM2511 -319.7V-421H2931.7V-319.7ZM2511 -617.3V-720H2956.3V-617.3ZM2736.7 -793H2623.3L2727 -950H2900ZM3169 0V-720H3299V0ZM3263.3 -374 3604 -720H3779L3423.7 -374ZM3620 0 3261.3 -374H3423.7L3799 0ZM4770 0V-104H4955.7Q5037.7 -104 5095.7 -137.2Q5153.7 -170.3 5184.3 -229Q5215 -287.7 5215 -364Q5215 -439.3 5184.7 -496Q5154.3 -552.7 5096.5 -584.3Q5038.7 -616 4955.7 -616H4772V-720H4955.7Q5074 -720 5162 -676.2Q5250 -632.3 5298.5 -551.8Q5347 -471.3 5347 -362Q5347 -252.7 5298 -171.2Q5249 -89.7 5161.5 -44.8Q5074 0 4956.7 0ZM4691 0V-720H4821V0Z" fill="#F6F1E6"/><path d="M4477 0V-720H4347V0ZM4415 0V-102.7H3959V0ZM4415 -319.7V-421H3994.3V-319.7ZM4415 -617.3V-720H3969.7V-617.3Z" fill="#C9A35B"/></g></svg></a>
+
+      <nav aria-label="Fő menü" class="hidden lg:flex items-center gap-5 text-[15px] text-[#D5CFC0]">
+        <a class="px-1 py-3 hover:text-gipsz hover:underline underline-offset-4" href="#szobrok">Fotós szobrok</a>
+        <a class="px-1 py-3 hover:text-gipsz hover:underline underline-offset-4" href="#litofan">Litofán lámpák</a>
+        <a class="px-1 py-3 hover:text-gipsz hover:underline underline-offset-4" href="#aprosagok">Apróságok &amp; DIY</a>
+        <a class="px-1 py-3 hover:text-gipsz hover:underline underline-offset-4" href="#hogyan">Hogyan működik?</a>
+        <a class="px-1 py-3 hover:text-gipsz hover:underline underline-offset-4" href="#kalkulator">Árkalkulátor</a>
+        <a class="px-1 py-3 hover:text-gipsz hover:underline underline-offset-4" href="#gyik">GYIK</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#kalkulator" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 rounded-sm bg-rez text-fal font-semibold hover:bg-rez-vilagos transition-colors duration-200">Egyedi tervezés</a>
+        <button id="menu-gomb" type="button" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm border border-white/30" aria-expanded="false" aria-controls="mobil-menu" aria-label="Menü megnyitása">
+          <i data-lucide="menu" class="w-5 h-5" id="menu-ikon-nyit" aria-hidden="true"></i>
+          <i data-lucide="x" class="w-5 h-5" id="menu-ikon-zar" aria-hidden="true" hidden></i>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobil-menu" aria-label="Mobil menü" class="lg:hidden border-t border-white/10 bg-fal" hidden>
+      <ul class="mx-auto max-w-6xl px-4 sm:px-6 py-2">
+        <li><a class="flex items-center min-h-[48px] border-b border-white/10" href="#szobrok">Fotós szobrok</a></li>
+        <li><a class="flex items-center min-h-[48px] border-b border-white/10" href="#litofan">Litofán lámpák</a></li>
+        <li><a class="flex items-center min-h-[48px] border-b border-white/10" href="#aprosagok">Apróságok &amp; DIY</a></li>
+        <li><a class="flex items-center min-h-[48px] border-b border-white/10" href="#hogyan">Hogyan működik?</a></li>
+        <li><a class="flex items-center min-h-[48px] border-b border-white/10" href="#kalkulator">Árkalkulátor</a></li>
+        <li><a class="flex items-center min-h-[48px]" href="#gyik">GYIK</a></li>
+        <li class="py-3"><a href="#kalkulator" class="flex items-center justify-center min-h-[48px] rounded-sm bg-rez text-fal font-semibold">Egyedi tervezés</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="tartalom">
+
+    <section id="teteje" class="sotet bg-fal text-gipsz">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-10 pb-16 sm:pt-14 sm:pb-20 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+        <div>
+          <h1 class="font-display text-balance text-[2.6rem] leading-[1.06] sm:text-6xl sm:leading-[1.04] lg:text-[4rem] tracking-[-0.01em]">
+            Egyedi 3D nyomtatott emlékek a kedvenc fotóidból&nbsp;– és kreatív ajándékok minden alkalomra
+          </h1>
+          <p class="mt-6 text-lg leading-relaxed text-[#D5CFC0] max-w-[36rem]">
+            Kézzel fogható szobrok a fotódból, kifesthető figurák és névre szóló apróságok. Egy munkanapon belül megmutatjuk a látványtervet, és csak akkor fizetsz, ha tetszik.
+          </p>
+          <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+            <a href="#kalkulator" class="inline-flex items-center justify-center min-h-[52px] px-7 rounded-sm bg-rez text-fal font-semibold text-[17px] hover:bg-rez-vilagos transition-colors duration-200">Ingyenes látványtervet kérek</a>
+            <a href="#szobrok" class="inline-flex items-center justify-center min-h-[52px] px-1 font-semibold text-[17px] border-b border-rez hover:text-rez transition-colors duration-200">Megnézem a termékeket</a>
+          </div>
+
+          <ul class="mt-10 max-w-[36rem] border-t border-rez/50 text-[15px] leading-snug">
+            <li class="py-3 border-b border-rez/50">Ingyenes 3D látványterv gyártás előtt</li>
+            <li class="py-3 border-b border-rez/50">Feladás 3 munkanapon belül, a látványterv elfogadásától számítva</li>
+            <li class="py-3 border-b border-rez/50">Csak akkor fizetsz, ha tetszik</li>
+          </ul>
+        </div>
+
+        <div>
+          <figure class="reflektor relative mx-auto w-full max-w-[26rem] lg:max-w-none aspect-[13/10]">
+            <svg viewBox="0 120 520 400" class="absolute inset-0 w-full h-full" role="img" aria-label="Illusztráció: egyszínű, 15 centi magas páros szobor talapzaton, reflektorfényben">
+              <rect x="40" y="380" width="290" height="140" fill="#35635A"/>
+              <rect x="40" y="380" width="290" height="140" fill="url(#arnyalas)"/>
+              <rect x="40" y="380" width="290" height="9" fill="#4D8377"/>
+              <g class="arny" fill="url(#gipsz-alak)">
+                <use href="#alak-mell" x="30" y="176" width="196" height="226"/>
+                <use href="#mell-hosszu" x="148" y="150" width="222" height="255"/>
+              </g>
+              <g stroke="#C9A35B" stroke-width="1.5" fill="none">
+                <line x1="30" y1="199" x2="30" y2="380"/>
+                <line x1="23" y1="199" x2="37" y2="199"/>
+                <line x1="23" y1="380" x2="37" y2="380"/>
+              </g>
+              <text x="20" y="290" transform="rotate(-90 20 290)" text-anchor="middle" font-family="'Instrument Sans', sans-serif" font-size="17" fill="#D5CFC0">15 cm</text>
+            </svg>
+            <figcaption class="tabla"><b>Páros szobor</b>PLA, 3D nyomtatás, 15&nbsp;cm.<br>Készült egy telefonos fotóból.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <aside aria-label="Valentin-napi rendelési határidők" class="sotet bg-bordo text-[#F3E8E2]">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 py-5 sm:flex sm:items-center sm:justify-between sm:gap-8">
+        <p class="text-[15px] leading-relaxed max-w-[46rem]">
+          <strong class="font-semibold">Valentin-napra odaér,</strong> ha az egyszínű szobrot 2027. február 5-ig megrendeled, a kézzel festettet pedig január 29-ig. A Valentin-napi rendelésekből legfeljebb 10 darabot vállalunk.
+        </p>
+        <a href="#kalkulator" data-termek="szobor" data-valtozat="paros" class="termek-cta mt-3 sm:mt-0 inline-flex items-center min-h-[44px] font-semibold underline underline-offset-4 decoration-[#DDB870] decoration-2 flex-none">Páros szobrot kérek</a>
+      </div>
+    </aside>
+
+
+    <section id="szobrok" class="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
+      <div class="max-w-[44rem]">
+        <h2 class="font-display text-4xl sm:text-5xl">Fotóalapú 3D szobrok, 14&nbsp;900&nbsp;Ft-tól</h2>
+        <p class="mt-5 text-lg leading-relaxed text-stone-700">
+          A szobor a fotód alapján készül, PLA anyagból, 3D nyomtatóval. Az egyszínű, 15 centi magas szobor egy alakról 14&nbsp;900&nbsp;Ft, két alakról 19&nbsp;900&nbsp;Ft, és a látványterv elfogadásától számítva 3 munkanapon belül feladjuk.
+        </p>
+        <p class="mt-3 text-[15px] text-stone-600">A 14&nbsp;900 és a 19&nbsp;900&nbsp;Ft bevezető ár, 2027. április 18-ig érvényes.</p>
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-12 gap-x-6 gap-y-10 items-end">
+        <figure class="sm:col-span-5">
+          <div class="reflektor-kozep bg-fal px-6 pt-10">
+            <svg viewBox="0 0 240 260" class="w-full h-auto block" role="img" aria-label="Illusztráció: egyszínű portré mellszobor">
+              <rect x="0" y="238" width="240" height="22" fill="#2B5049"/>
+              <rect x="76" y="197" width="88" height="41" rx="2" fill="#35635A"/>
+              <g class="arny" transform="translate(20 -10)">
+                <use href="#alak-mell" width="200" height="230" fill="url(#gipsz-alak)"/>
+                <use href="#alak-mell" width="200" height="230" fill="url(#retegek)"/>
+                <use href="#haj-mell" width="200" height="230" fill="#E6DECD"/>
+                <path d="M101 96 q-6 15 2 17" fill="none" stroke="#CFC8BB" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="mt-4">
+            <h3 class="font-display text-2xl">Portré mellszobor</h3>
+            <p class="mt-1 text-stone-700">Egy alak, egyszínű, 15 cm. 14&nbsp;900&nbsp;Ft.</p>
+            <a href="#kalkulator" data-termek="szobor" data-valtozat="egy" class="termek-cta mt-2 inline-flex items-center min-h-[44px] font-medium underline underline-offset-4 decoration-accent decoration-2">Mellszobrot kérek</a>
+          </figcaption>
+        </figure>
+
+        <figure class="sm:col-span-4">
+          <div class="reflektor-kozep bg-fal px-4 pt-8">
+            <svg viewBox="0 0 240 220" class="w-full h-auto block" role="img" aria-label="Illusztráció: egyszínű páros szobor két alakról">
+              <rect x="0" y="198" width="240" height="22" fill="#2B5049"/>
+              <rect x="40" y="167" width="160" height="31" rx="2" fill="#35635A"/>
+              <g class="arny" transform="translate(-6 16) scale(.74)">
+                <use href="#alak-mell" width="200" height="230" fill="url(#gipsz-alak)"/>
+                <use href="#alak-mell" width="200" height="230" fill="url(#retegek)"/>
+                <use href="#haj-mell" width="200" height="230" fill="#E6DECD"/>
+              </g>
+              <g class="arny" transform="translate(246 6) scale(-.78 .78)">
+                <use href="#alak-mell" width="200" height="230" fill="url(#gipsz-alak)"/>
+                <use href="#alak-mell" width="200" height="230" fill="url(#retegek)"/>
+                <path d="M62 104 C54 58 82 42 106 46 C132 50 142 72 136 104 C140 130 136 150 130 160 L72 160 C64 146 60 126 62 104 Z" fill="#E6DECD"/>
+                <ellipse cx="100" cy="100" rx="30" ry="38" fill="url(#gipsz)"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="mt-4">
+            <h3 class="font-display text-2xl">Páros szobor</h3>
+            <p class="mt-1 text-stone-700">Két alak, egyszínű, 15 cm. 19&nbsp;900&nbsp;Ft.</p>
+            <a href="#kalkulator" data-termek="szobor" data-valtozat="paros" class="termek-cta mt-2 inline-flex items-center min-h-[44px] font-medium underline underline-offset-4 decoration-accent decoration-2">Páros szobrot kérek</a>
+          </figcaption>
+        </figure>
+
+        <figure class="sm:col-span-3">
+          <div class="reflektor-kozep bg-fal px-3 pt-6">
+            <svg viewBox="0 0 200 240" class="w-full h-auto block" role="img" aria-label="Illusztráció: egyszínű szobor ülő kutyáról">
+              <rect x="0" y="218" width="200" height="22" fill="#2B5049"/>
+              <rect x="40" y="202" width="120" height="16" rx="2" fill="#35635A"/>
+              <g class="arny" transform="translate(0 -4)">
+                <use href="#alak-kutya" width="200" height="230" fill="url(#gipsz-alak)"/>
+                <use href="#alak-kutya" width="200" height="230" fill="url(#retegek)"/>
+                <use href="#ful-kutya" width="200" height="230" fill="#E6DECD"/>
+                <circle cx="128" cy="80" r="2.6" fill="#BDB5A7"/>
+                <circle cx="163" cy="97" r="3.2" fill="#CFC8BB"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="mt-4">
+            <h3 class="font-display text-2xl">Kutya vagy macska</h3>
+            <p class="mt-1 text-stone-700">Egy alak, egyszínű, 15 cm. 14&nbsp;900&nbsp;Ft.</p>
+            <a href="#kalkulator" data-termek="szobor" data-valtozat="egy" class="termek-cta mt-2 inline-flex items-center min-h-[44px] font-medium underline underline-offset-4 decoration-accent decoration-2">Kisállat-szobrot kérek</a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="mt-14 border-t border-line pt-8">
+        <h3 class="font-display text-3xl">Amit a szoborhoz kérhetsz</h3>
+        <dl class="mt-6 grid sm:grid-cols-2 gap-x-12 gap-y-7 text-stone-700 leading-relaxed">
+          <div>
+            <dt class="font-semibold text-ink">Festőkészlet, +3&nbsp;900&nbsp;Ft</dt>
+            <dd class="mt-1">Alapozott szobrot kapsz festékekkel, ecsettel és rövid útmutatóval, és otthon magad fested ki.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-ink">Kézzel festett szobor, 39&nbsp;900&nbsp;Ft-tól</dt>
+            <dd class="mt-1">Mi festjük ki a fotó alapján. Két alakról 59&nbsp;900&nbsp;Ft-tól. A látványterv elfogadásától számítva 5 munkanapon belül feladjuk.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-ink">NFC-címke a talpban, +1&nbsp;990&nbsp;Ft</dt>
+            <dd class="mt-1">Megadsz egy linket, például a közös dalotokat vagy egy videót. Ha valaki a szobor talpához érinti a telefonját, megnyílik.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-ink">Nagyobb méret, +4&nbsp;500&nbsp;Ft</dt>
+            <dd class="mt-1">A szobor 20 centis méretben is kérhető. Ilyenkor a feladás 2 munkanappal később történik.</dd>
+          </div>
+        </dl>
+        <p class="mt-6 text-[15px] text-stone-600">Az egyszínű szobor festetlen: egyetlen színű anyagból készül. Négy szín közül választhatsz felár nélkül.</p>
+      </div>
+    </section>
+
+    <section id="litofan" class="bg-plinth border-y border-line">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div class="lito" id="lito">
+          <svg viewBox="0 0 340 258" class="w-full h-auto block overflow-visible" role="img" aria-labelledby="lito-cim">
+            <title id="lito-cim">Illusztráció: litofán képkeret egy sétáló emberrel és kutyával a dombok előtt</title>
+            <g class="l-keret">
+              <rect x="10" y="10" width="320" height="226" rx="6" fill="#DAD4C9"/>
+              <rect x="24" y="24" width="292" height="198" rx="2" fill="#F6F4F0"/>
+              <rect class="l-feny" x="24" y="24" width="292" height="198" rx="2" fill="url(#lito-meleg)"/>
+              <g clip-path="inset(0)">
+                <circle class="l-r l-1" cx="244" cy="76" r="26"/>
+                <path class="l-r l-1" d="M24 150 C70 112 118 108 160 132 C206 104 262 108 316 142 L316 222 L24 222 Z"/>
+                <path class="l-r l-2" d="M24 176 C84 146 150 150 196 168 C240 150 284 154 316 170 L316 222 L24 222 Z"/>
+                <path class="l-r l-3" d="M24 198 C96 180 220 182 316 196 L316 222 L24 222 Z"/>
+                <g class="l-r l-4">
+                  <rect x="70" y="122" width="7" height="64"/>
+                  <ellipse cx="73" cy="104" rx="26" ry="32"/>
+                </g>
+                <g class="l-r l-5">
+                  <circle cx="176" cy="130" r="9"/>
+                  <path d="M168 142 h16 l4 34 h-6 l-2 22 h-8 l-2 -22 h-6 Z"/>
+                  <path d="M212 178 c0 -8 8 -10 18 -10 l10 -8 l4 10 c4 2 4 8 -2 8 l-4 0 l0 20 h-5 l-1 -12 h-12 l-1 12 h-5 Z"/>
+                </g>
+              </g>
+              <rect x="24" y="24" width="292" height="198" rx="2" fill="none" stroke="#CFC8BB" stroke-width="1"/>
+            </g>
+            <rect x="130" y="236" width="80" height="12" rx="2" fill="#CFC8BB"/>
+          </svg>
+
+          <div class="mt-6 flex items-center gap-4">
+            <button type="button" id="lito-kapcsolo" role="switch" aria-checked="false" aria-labelledby="lito-kapcsolo-cimke" class="kapcsolo-gomb relative inline-flex items-center w-[4.5rem] h-12 rounded-full bg-stone-400 px-1 flex-none">
+              <span class="block w-10 h-10 rounded-full bg-white shadow"></span>
+            </button>
+            <p class="leading-snug">
+              <span id="lito-kapcsolo-cimke" class="font-medium">Lámpa</span><br>
+              <span id="lito-allapot" class="text-[15px] text-stone-700">Lekapcsolva: letisztult fehér dombormű</span>
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <p class="inline-flex items-center min-h-[32px] px-3 rounded-full border border-stone-500 text-sm font-medium text-stone-700">Hamarosan</p>
+          <h2 class="mt-4 font-display text-4xl sm:text-5xl">Világító fotós litofánok</h2>
+          <p class="mt-5 text-lg leading-relaxed text-stone-700">
+            A litofán vékony, 3D nyomtatott dombormű a fotódból: fény nélkül fehér, hátulról megvilágítva pedig előtűnik rajta a kép. Képkeretként és asztali lámpaként tervezzük, de még teszteljük, ezért egyelőre nem rendelhető.
+          </p>
+          <p class="mt-4 leading-relaxed text-stone-700">Kapcsold fel a lámpát, és nézd meg, hogyan változik. Ha érdekel, hagyd meg az e-mail-címed, és szólunk, amint rendelhető.</p>
+          <a href="#kalkulator" data-termek="litofan" class="termek-cta mt-6 inline-flex items-center justify-center min-h-[48px] px-6 rounded-sm border border-ink font-medium hover:bg-ink hover:text-paper transition-colors duration-200">Szóljatok, ha rendelhető</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="aprosagok" class="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4">
+          <h2 class="font-display text-4xl sm:text-5xl">Kreatív apróságok és kifesthető szettek, 2&nbsp;490&nbsp;Ft-tól</h2>
+          <p class="mt-5 text-lg leading-relaxed text-stone-700">
+            Kisebb, 3D nyomtatott ajándékok PLA anyagból: névre szóló kulcstartó 2&nbsp;490&nbsp;Ft-ért és kifesthető mini figura szett 3&nbsp;900&nbsp;Ft-ért. A látványterv elfogadásától számítva 3 munkanapon belül feladjuk.
+          </p>
+          <a href="#kalkulator" data-termek="aprosag" data-valtozat="kulcstarto" class="termek-cta mt-6 inline-flex items-center justify-center min-h-[48px] px-6 rounded-sm bg-accent text-white font-medium hover:bg-accent-dark transition-colors duration-200">Apróságot kérek</a>
+        </div>
+
+        <ul class="lg:col-span-8 border-t border-line">
+          <li class="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[7rem_1fr_auto] gap-x-5 gap-y-2 items-center py-6 border-b border-line">
+            <svg viewBox="0 0 120 120" class="w-full h-auto row-span-2 sm:row-span-1" role="img" aria-label="Illusztráció: csont alakú kulcstartó a Bodza névvel">
+              <circle cx="28" cy="30" r="15" fill="none" stroke="#A8A29E" stroke-width="4"/>
+              <path d="M38 42 l10 10" stroke="#A8A29E" stroke-width="4" stroke-linecap="round"/>
+              <g transform="rotate(20 70 78)">
+                <path d="M40 66 a10 10 0 1 1 12 -10 h36 a10 10 0 1 1 12 10 a10 10 0 1 1 -12 10 h-36 a10 10 0 1 1 -12 -10 Z" fill="url(#gipsz)" stroke="#CFC8BB" stroke-width="2"/>
+                <text x="70" y="71" text-anchor="middle" font-family="'Instrument Sans', sans-serif" font-weight="600" font-size="12" fill="#78716C">Bodza</text>
+              </g>
+            </svg>
+            <div>
+              <h3 class="font-display text-2xl">Névre szóló kisállat-kulcstartó</h3>
+              <p class="mt-1 text-stone-700 leading-relaxed">A kedvenced nevével készül. Fotó nem kell hozzá, és NFC-címkét is kérhetsz bele 1&nbsp;990&nbsp;Ft felárért.</p>
+            </div>
+            <p class="col-start-2 sm:col-start-3 font-semibold text-lg whitespace-nowrap">2&nbsp;490&nbsp;Ft</p>
+          </li>
+
+          <li class="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[7rem_1fr_auto] gap-x-5 gap-y-2 items-center py-6 border-b border-line">
+            <svg viewBox="0 0 120 120" class="w-full h-auto row-span-2 sm:row-span-1" role="img" aria-label="Illusztráció: három kifesthető mini állatfigura ecsettel és festékkel">
+              <g fill="url(#gipsz)" stroke="#CFC8BB" stroke-width="2">
+                <path d="M14 92 v-22 a12 12 0 0 1 24 0 v22 Z"/>
+                <path d="M16 60 l2 -12 l6 8 Z M36 60 l-2 -12 l-6 8 Z"/>
+                <path d="M48 92 v-26 a12 12 0 0 1 24 0 v26 Z"/>
+                <path d="M53 56 c-3 -14 2 -22 5 -22 c3 0 3 12 1 20 Z M67 56 c3 -14 -2 -22 -5 -22 c-3 0 -3 12 -1 20 Z"/>
+                <path d="M82 92 v-22 a12 12 0 0 1 24 0 v22 Z"/>
+                <circle cx="85" cy="58" r="5"/><circle cx="103" cy="58" r="5"/>
+              </g>
+              <path d="M82 92 v-22 a12 12 0 0 1 12 -12 v34 Z" fill="#C8BFB0"/>
+              <rect x="10" y="92" width="100" height="6" fill="#2B5049"/>
+              <g>
+                <rect x="20" y="104" width="12" height="10" rx="2" fill="#B8892F"/>
+                <rect x="38" y="104" width="12" height="10" rx="2" fill="#78716C"/>
+                <rect x="56" y="104" width="12" height="10" rx="2" fill="#D6D0C4"/>
+                <path d="M78 114 l26 -8" stroke="#57534E" stroke-width="3" stroke-linecap="round"/>
+                <path d="M104 106 l8 -3" stroke="#B8892F" stroke-width="5" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <div>
+              <h3 class="font-display text-2xl">Kifesthető mini figura szett</h3>
+              <p class="mt-1 text-stone-700 leading-relaxed">Három mini állatfigura festékkel és ecsettel. Gyerekkel közös programnak is jó.</p>
+            </div>
+            <p class="col-start-2 sm:col-start-3 font-semibold text-lg whitespace-nowrap">3&nbsp;900&nbsp;Ft</p>
+          </li>
+
+          <li class="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[7rem_1fr_auto] gap-x-5 gap-y-2 items-center py-6 border-b border-line">
+            <svg viewBox="0 0 120 120" class="w-full h-auto row-span-2 sm:row-span-1" role="img" aria-label="Illusztráció: asztali névtábla az Anna névvel">
+              <path d="M14 84 l8 -34 h76 l8 34 Z" fill="url(#gipsz)" stroke="#CFC8BB" stroke-width="2"/>
+              <rect x="10" y="84" width="100" height="8" rx="2" fill="#DAD4C9"/>
+              <text x="60" y="74" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-size="22" fill="#78716C">Anna</text>
+            </svg>
+            <div>
+              <h3 class="font-display text-2xl">Egyedi asztali névtábla</h3>
+              <p class="mt-1 text-stone-700 leading-relaxed">Írd meg az űrlap megjegyzésében, milyen névtáblát szeretnél, és árajánlatot küldünk.</p>
+            </div>
+            <p class="col-start-2 sm:col-start-3 font-semibold whitespace-nowrap">Egyedi ajánlat alapján</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="otthon" class="bg-zsalya border-t border-line overflow-hidden">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 pt-16 sm:pt-24 text-center">
+        <h2 class="font-display text-4xl sm:text-5xl leading-[1.08]">Így él majd nálad</h2>
+        <p class="mt-5 text-lg leading-relaxed text-stone-700">A szobor ott van a helyén, ahol mindennap látod: a polcon, a fotó mellett, amelyből készült. Tizenöt centi magas, elfér a könyvek között.</p>
+        <a href="#kalkulator" class="mt-7 inline-flex items-center justify-center min-h-[52px] px-7 rounded-sm bg-accent text-white font-medium hover:bg-accent-dark transition-colors duration-200">Ingyenes látványtervet kérek</a>
+      </div>
+      <svg class="block w-full h-[210px] sm:h-[280px] lg:h-[320px] mt-10" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illusztráció: polc otthon, rajta páros szobor a bekeretezett fotó mellett, könyvek, növény és egy kutyaszobor">
+        <rect x="150" y="150" width="28" height="100" rx="2" fill="#D9A441"/>
+        <rect x="180" y="128" width="34" height="122" rx="2" fill="#1E3A34"/>
+        <rect x="216" y="162" width="24" height="88" rx="2" fill="#C8553D"/>
+        <rect x="250" y="140" width="26" height="112" rx="2" fill="#F5F3ED" transform="rotate(14 263 250)"/>
+        <rect x="388" y="112" width="116" height="138" rx="3" fill="#7A4E33"/>
+        <rect x="399" y="123" width="94" height="116" fill="#F4EBDD"/>
+        <g fill="#1E3A34"><circle cx="431" cy="170" r="13"/><path d="M408 239 c1 -30 10 -40 23 -40 s22 10 23 40 Z"/><circle cx="462" cy="162" r="14"/><path d="M438 239 c1 -34 11 -46 24 -46 s23 12 24 46 Z"/></g>
+        <g class="arny-vilagos" fill="url(#gipsz-alak)">
+          <use href="#alak-mell" x="536" y="84" width="160" height="184"/>
+          <use href="#mell-hosszu" x="626" y="66" width="178" height="205"/>
+        </g>
+        <g fill="#4F7A5B"><ellipse cx="900" cy="150" rx="14" ry="44" transform="rotate(-24 900 190)"/><ellipse cx="912" cy="140" rx="14" ry="50"/><ellipse cx="924" cy="150" rx="14" ry="44" transform="rotate(24 924 190)"/></g>
+        <path d="M880 196 h64 l-8 54 h-48 Z" fill="#C8553D"/>
+        <use class="arny-vilagos" href="#alak-kutya" x="978" y="128" width="118" height="136" fill="url(#gipsz-alak)"/>
+        <rect x="0" y="250" width="1200" height="18" fill="#A9744F"/>
+        <rect x="0" y="268" width="1200" height="8" fill="#1E3A34" fill-opacity=".14"/>
+      </svg>
+    </section>
+
+    <section id="hogyan" class="border-t border-line">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
+        <h2 class="font-display text-4xl sm:text-5xl">Hogyan működik?</h2>
+
+        <ol class="mt-10 grid lg:grid-cols-12 gap-6">
+          <li class="lg:col-span-3 border-t-2 border-ink pt-5">
+            <p class="font-display text-4xl" aria-hidden="true">1</p>
+            <h3 class="mt-2 font-semibold text-lg">Feltöltöd a fotót</h3>
+            <p class="mt-2 text-stone-700 leading-relaxed">Kiválasztod a terméket az űrlapon, és feltöltesz egy éles, jól megvilágított képet.</p>
+          </li>
+
+          <li class="sotet lg:col-span-6 bg-fal text-gipsz rounded-sm p-6 sm:p-8">
+            <p class="font-display text-4xl" aria-hidden="true">2</p>
+            <h3 class="mt-2 font-display text-3xl sm:text-4xl leading-[1.12]">Egy munkanapon belül ingyenes 3D látványtervet kapsz, és csak akkor fizetsz, ha tetszik</h3>
+            <p class="mt-3 text-stone-300 leading-relaxed">Több nézetből készült képeken látod, milyen lesz a szobor. Egy módosítást ingyen kérhetsz. A nyomtatás csak akkor indul, ha jóváhagytad.</p>
+            <svg viewBox="0 0 360 120" class="mt-6 w-full h-auto" role="img" aria-label="Illusztráció: a fotóból látványterv, a látványtervből szobor lesz">
+              <rect x="6" y="14" width="88" height="92" rx="4" fill="none" stroke="#A8A29E" stroke-width="2"/>
+              <circle cx="50" cy="48" r="14" fill="#A8A29E"/>
+              <path d="M24 100 c2 -22 12 -30 26 -30 s24 8 26 30 Z" fill="#A8A29E"/>
+              <path d="M108 60 h22 m-8 -7 l8 7 l-8 7" fill="none" stroke="#D6D3D1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="144" y="14" width="88" height="92" rx="4" fill="none" stroke="#FAF9F6" stroke-width="2" stroke-dasharray="5 4"/>
+              <circle cx="188" cy="48" r="14" fill="none" stroke="#FAF9F6" stroke-width="2"/>
+              <path d="M162 100 c2 -22 12 -30 26 -30 s24 8 26 30" fill="none" stroke="#FAF9F6" stroke-width="2"/>
+              <path d="M246 60 h22 m-8 -7 l8 7 l-8 7" fill="none" stroke="#D6D3D1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="318" cy="44" r="14" fill="url(#gipsz)"/>
+              <path d="M292 94 c2 -22 12 -28 26 -28 s24 6 26 28 Z" fill="url(#gipsz)"/>
+              <rect x="296" y="94" width="44" height="10" rx="2" fill="#D6D0C4"/>
+            </svg>
+          </li>
+
+          <li class="lg:col-span-3 grid gap-6">
+            <div class="border-t-2 border-ink pt-5">
+              <p class="font-display text-4xl" aria-hidden="true">3</p>
+              <h3 class="mt-2 font-semibold text-lg">Kinyomtatjuk a szobrot</h3>
+              <p class="mt-2 text-stone-700 leading-relaxed">A jóváhagyott modellt kinyomtatjuk, és kézzel megtisztítjuk.</p>
+            </div>
+            <div class="border-t-2 border-ink pt-5">
+              <p class="font-display text-4xl" aria-hidden="true">4</p>
+              <h3 class="mt-2 font-semibold text-lg">Biztonságos csomagolás és szállítás</h3>
+              <p class="mt-2 text-stone-700 leading-relaxed">Csomagautomatába vagy házhoz küldjük, vagy Mogyoródon személyesen veheted át.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="kalkulator" class="bg-plinth border-y border-line">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
+        <div class="max-w-[42rem]">
+          <h2 class="font-display text-4xl sm:text-5xl">Számold ki az árat, és kérj ingyenes látványtervet</h2>
+          <p class="mt-4 text-lg leading-relaxed text-stone-700">A látványterv ingyenes. Fizetned csak akkor kell, ha a látványtervet jóváhagytad.</p>
+        </div>
+
+        <form id="urlap" novalidate class="mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-12">
+
+          <div class="lg:col-start-1 lg:row-start-1 space-y-10">
+
+            <fieldset>
+              <legend class="font-display text-2xl">1. Mit szeretnél?</legend>
+              <div class="mt-4 grid sm:grid-cols-3 gap-3">
+                <label class="valaszto"><input type="radio" name="tipus" value="szobor" checked><span><span class="font-medium block">3D fotószobor</span><span class="text-sm text-stone-600">14&nbsp;900&nbsp;Ft-tól</span></span></label>
+                <label class="valaszto"><input type="radio" name="tipus" value="aprosag"><span><span class="font-medium block">Kreatív apróságok</span><span class="text-sm text-stone-600">2&nbsp;490&nbsp;Ft-tól</span></span></label>
+                <label class="valaszto"><input type="radio" name="tipus" value="litofan"><span><span class="font-medium block">Világító fotós litofán</span><span class="text-sm text-stone-600">Hamarosan</span></span></label>
+              </div>
+            </fieldset>
+
+            <div id="panel-szobor" class="space-y-8">
+              <fieldset>
+                <legend class="font-medium">Hány alak legyen a szobron?</legend>
+                <div class="mt-3 grid sm:grid-cols-2 gap-3">
+                  <label class="valaszto"><input type="radio" name="szobor-valtozat" value="egy" checked><span><span class="font-medium block">Egy alak</span><span class="text-sm text-stone-600">Egy felnőtt vagy egy kisállat</span></span></label>
+                  <label class="valaszto"><input type="radio" name="szobor-valtozat" value="paros"><span><span class="font-medium block">Két alak</span><span class="text-sm text-stone-600">Páros, vagy gazdi a kedvencével</span></span></label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend class="font-medium">Kivitel</legend>
+                <div class="mt-3 grid sm:grid-cols-2 gap-3">
+                  <label class="valaszto"><input type="radio" name="szobor-kivitel" value="egyszinu" checked><span><span class="font-medium block">Egyszínű</span><span class="text-sm text-stone-600" id="ar-egyszinu">14&nbsp;900&nbsp;Ft</span></span></label>
+                  <label class="valaszto"><input type="radio" name="szobor-kivitel" value="festett"><span><span class="font-medium block">Kézzel festett</span><span class="text-sm text-stone-600" id="ar-festett">39&nbsp;900&nbsp;Ft-tól</span></span></label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend class="font-medium">Méret</legend>
+                <div class="mt-3 grid grid-cols-2 gap-3">
+                  <label class="valaszto"><input type="radio" name="szobor-meret" value="15" checked><span><span class="font-medium block">15 cm</span><span class="text-sm text-stone-600">Felár nélkül</span></span></label>
+                  <label class="valaszto"><input type="radio" name="szobor-meret" value="20"><span><span class="font-medium block">20 cm</span><span class="text-sm text-stone-600">+4&nbsp;500&nbsp;Ft</span></span></label>
+                </div>
+              </fieldset>
+
+              <fieldset id="szin-mezo">
+                <legend class="font-medium">Szín <span class="font-normal text-stone-600">(felár nélkül)</span></legend>
+                <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <label class="valaszto"><input type="radio" name="szobor-szin" value="Matt csontfehér" checked><span class="flex items-center gap-2"><span class="w-5 h-5 rounded-full border border-stone-400 flex-none" style="background:#F1ECE1"></span><span class="text-[15px]">Matt csontfehér</span></span></label>
+                  <label class="valaszto"><input type="radio" name="szobor-szin" value="Fehér márvány"><span class="flex items-center gap-2"><span class="w-5 h-5 rounded-full border border-stone-400 flex-none" style="background:linear-gradient(135deg,#FBFAF8 40%,#C9C4BC 50%,#FBFAF8 60%)"></span><span class="text-[15px]">Fehér márvány</span></span></label>
+                  <label class="valaszto"><input type="radio" name="szobor-szin" value="Matt hamuszürke"><span class="flex items-center gap-2"><span class="w-5 h-5 rounded-full border border-stone-400 flex-none" style="background:#8D8A85"></span><span class="text-[15px]">Matt hamuszürke</span></span></label>
+                  <label class="valaszto"><input type="radio" name="szobor-szin" value="Bronz"><span class="flex items-center gap-2"><span class="w-5 h-5 rounded-full border border-stone-400 flex-none" style="background:#8C6A3F"></span><span class="text-[15px]">Bronz</span></span></label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend class="font-medium">Extrák</legend>
+                <div class="mt-3 grid sm:grid-cols-2 gap-3">
+                  <label class="valaszto"><input type="checkbox" name="szobor-festokeszlet" id="szobor-festokeszlet"><span><span class="font-medium block">Festőkészlet <span class="font-normal text-stone-600">+3&nbsp;900&nbsp;Ft</span></span><span class="text-sm text-stone-600">Alapozott szobor, festékek, ecset, útmutató</span></span></label>
+                  <label class="valaszto"><input type="checkbox" name="szobor-nfc" id="szobor-nfc"><span><span class="font-medium block">NFC-címke <span class="font-normal text-stone-600">+1&nbsp;990&nbsp;Ft</span></span><span class="text-sm text-stone-600">Telefonnal megérintve megnyit egy linket</span></span></label>
+                </div>
+              </fieldset>
+
+              <p class="text-[15px] text-stone-700"><span class="font-medium">Feladás:</span> <span id="hatarido-szobor">3 munkanapon belül</span>, a látványterv elfogadásától számítva. Ez a szállítási időt nem tartalmazza.</p>
+            </div>
+
+            <div id="panel-aprosag" class="space-y-8" hidden>
+              <fieldset>
+                <legend class="font-medium">Melyiket kéred?</legend>
+                <div class="mt-3 grid sm:grid-cols-2 gap-3">
+                  <label class="valaszto"><input type="radio" name="aprosag-valtozat" value="szett" checked><span><span class="font-medium block">3 db-os kifesthető mini figura szett festékkel</span><span class="text-sm text-stone-600">3&nbsp;900&nbsp;Ft</span></span></label>
+                  <label class="valaszto"><input type="radio" name="aprosag-valtozat" value="kulcstarto"><span><span class="font-medium block">Névre szóló kisállat-kulcstartó</span><span class="text-sm text-stone-600">2&nbsp;490&nbsp;Ft</span></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend class="font-medium">Extra</legend>
+                <div class="mt-3 grid sm:grid-cols-2 gap-3">
+                  <label class="valaszto"><input type="checkbox" name="aprosag-nfc" id="aprosag-nfc" disabled><span><span class="font-medium block">NFC-címke <span class="font-normal text-stone-600">+1&nbsp;990&nbsp;Ft</span></span><span class="text-sm text-stone-600">Csak a kulcstartóhoz kérhető</span></span></label>
+                </div>
+              </fieldset>
+              <p class="text-[15px] text-stone-700"><span class="font-medium">Feladás:</span> 3 munkanapon belül, a látványterv elfogadásától számítva. Ez a szállítási időt nem tartalmazza.</p>
+              <p class="text-[15px] text-stone-700">Egyedi asztali névtáblát egyedi ajánlat alapján készítünk. Írd meg a megjegyzésben, mit szeretnél.</p>
+            </div>
+
+            <div id="panel-litofan" hidden>
+              <p class="leading-relaxed text-stone-700 bg-white border border-line rounded-sm p-5">A litofánt még teszteljük, ezért nincs ára, és most nem rendelhető. Add meg a neved és az e-mail-címed, és szólunk, amint elérhető. A megjegyzésben megírhatod, képkeret vagy lámpa érdekel.</p>
+            </div>
+
+            <div id="nfc-mezo" hidden>
+              <label for="nfc-link" class="font-medium block">Link az NFC-címkéhez <span class="font-normal text-stone-600">(később is megadhatod)</span></label>
+              <input class="mezo mt-2" type="url" id="nfc-link" name="nfc-link" inputmode="url" placeholder="https://" aria-describedby="nfc-link-segitseg nfc-link-hiba">
+              <p id="nfc-link-segitseg" class="mt-1.5 text-sm text-stone-600">Például egy dal, egy videó vagy egy megosztott fotóalbum linkje. A tartalmat nem mi tároljuk.</p>
+              <p class="hiba" id="nfc-link-hiba" hidden></p>
+            </div>
+
+            <fieldset>
+              <legend class="font-display text-2xl">2. A fotód <span id="foto-jelzes" class="font-sans text-base font-normal text-stone-600">(kötelező)</span></legend>
+
+              <div id="foto-ejto" role="button" tabindex="0" aria-describedby="foto-segitseg foto-hiba" class="mt-4 flex flex-col items-center justify-center text-center gap-2 min-h-[9.5rem] px-5 py-6 border-2 border-dashed border-stone-400 rounded-sm bg-white cursor-pointer transition-colors duration-200 hover:border-stone-600">
+                <i data-lucide="upload" class="w-6 h-6 text-stone-600" aria-hidden="true"></i>
+                <span class="font-medium">Húzd ide a fotót, vagy kattints a kiválasztáshoz</span>
+                <span id="foto-segitseg" class="text-sm text-stone-600">JPG, PNG, WebP vagy HEIC, legfeljebb 10 MB</span>
+              </div>
+              <input type="file" id="foto" name="foto" class="sr-only" tabindex="-1" aria-hidden="true" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,image/heic,image/heif">
+
+              <div id="foto-elonezet" class="mt-4 flex items-center gap-4 bg-white border border-line rounded-sm p-3" hidden>
+                <img id="foto-kep" alt="A feltöltött fotó előnézete" class="w-20 h-20 object-cover rounded flex-none" hidden>
+                <div id="foto-fajlikon" class="w-20 h-20 rounded bg-plinth flex items-center justify-center flex-none" hidden><i data-lucide="image" class="w-7 h-7 text-stone-600" aria-hidden="true"></i></div>
+                <div class="min-w-0 flex-1">
+                  <p id="foto-nev" class="font-medium truncate"></p>
+                  <p id="foto-meret" class="text-sm text-stone-600"></p>
+                  <div class="mt-1 flex flex-wrap gap-x-5">
+                    <button type="button" id="foto-csere" class="inline-flex items-center min-h-[44px] underline underline-offset-4">Másik fotót választok</button>
+                    <button type="button" id="foto-torles" class="inline-flex items-center min-h-[44px] underline underline-offset-4">Törlöm</button>
+                  </div>
+                </div>
+              </div>
+              <p class="hiba" id="foto-hiba" hidden></p>
+
+              <p class="mt-3 text-sm leading-relaxed text-stone-700">A 3D modellhez a Meshy nevű külső szolgáltatást használjuk, ezért a fotódat oda is feltöltjük. <a href="#adatkezeles" class="inline-flex items-center min-h-[44px] underline underline-offset-4">Részletek az Adatkezelési tájékoztatóban.</a></p>
+              <p class="mt-2 text-sm leading-relaxed text-stone-700">Gyerekről készült fotóból egyelőre nem készítünk szobrot.</p>
+            </fieldset>
+
+            <fieldset>
+              <legend class="font-display text-2xl">3. Hová küldjük a látványtervet?</legend>
+              <div class="mt-4 grid sm:grid-cols-2 gap-5">
+                <div class="sm:col-span-2">
+                  <label for="nev" class="font-medium block">Név <span aria-hidden="true">*</span></label>
+                  <input class="mezo mt-2" type="text" id="nev" name="nev" autocomplete="name" required aria-required="true" aria-describedby="nev-hiba">
+                  <p class="hiba" id="nev-hiba" hidden></p>
+                </div>
+                <div>
+                  <label for="email" class="font-medium block">E-mail <span aria-hidden="true">*</span></label>
+                  <input class="mezo mt-2" type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-required="true" aria-describedby="email-hiba">
+                  <p class="hiba" id="email-hiba" hidden></p>
+                </div>
+                <div>
+                  <label for="telefon" class="font-medium block">Telefonszám <span aria-hidden="true">*</span></label>
+                  <input class="mezo mt-2" type="tel" id="telefon" name="telefon" autocomplete="tel" inputmode="tel" required aria-required="true" aria-describedby="telefon-hiba">
+                  <p class="hiba" id="telefon-hiba" hidden></p>
+                </div>
+                <div>
+                  <label for="felirat" class="font-medium block">Kért felirat <span class="font-normal text-stone-600">(név vagy dátum)</span></label>
+                  <input class="mezo mt-2" type="text" id="felirat" name="felirat" maxlength="40">
+                </div>
+                <div>
+                  <label for="atvetel" class="font-medium block">Hogyan vennéd át?</label>
+                  <select class="mezo mt-2" id="atvetel" name="atvetel">
+                    <option value="automata">Csomagautomatába – 1&nbsp;290&nbsp;Ft</option>
+                    <option value="hazhoz">Házhoz, törékeny kezeléssel – 3&nbsp;990&nbsp;Ft</option>
+                    <option value="szemelyes">Személyesen Mogyoródon – díjmentes</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="megjegyzes" class="font-medium block">Megjegyzés</label>
+                  <textarea class="mezo mt-2" id="megjegyzes" name="megjegyzes" rows="4"></textarea>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="forras" class="font-medium block">Honnan hallottál rólunk?</label>
+                  <select class="mezo mt-2" id="forras" name="forras">
+                    <option value="">Válassz, ha szeretnél</option>
+                    <option value="ismeros">Ismerőstől</option>
+                    <option value="facebook">Facebookon láttam</option>
+                    <option value="instagram">Instagramon láttam</option>
+                    <option value="tiktok">TikTokon láttam</option>
+                    <option value="kereso">Keresőben találtam</option>
+                    <option value="egyeb">Máshonnan</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside aria-label="Ár-összesítő" class="mt-10 lg:mt-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-start lg:sticky lg:top-24 bg-white border border-line rounded-sm p-6">
+            <h3 class="font-display text-2xl">Összesítő</h3>
+            <div aria-live="polite" aria-atomic="true">
+              <ul id="osszesito-tetelek" class="mt-4 space-y-2.5 text-[15px]">
+                <li class="flex justify-between gap-4"><span>Egy alak, egyszínű, 15 cm</span><span class="whitespace-nowrap">14&nbsp;900&nbsp;Ft</span></li>
+                <li class="flex justify-between gap-4 text-stone-600"><span>Szín: Matt csontfehér</span><span class="whitespace-nowrap">felár nélkül</span></li>
+              </ul>
+              <p class="mt-4 pt-4 border-t border-line flex items-baseline justify-between gap-4">
+                <span class="font-medium">Végösszeg</span>
+                <span id="osszesito-vegosszeg" class="font-display text-3xl whitespace-nowrap">14&nbsp;900&nbsp;Ft</span>
+              </p>
+              <p id="osszesito-szallitas" class="mt-2 text-sm text-stone-700">Szállítás csomagautomatába: +1&nbsp;290&nbsp;Ft</p>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-stone-700">A szállítási díjat nem tartalmazza. Fizetned csak a látványterv jóváhagyása után kell.</p>
+          </aside>
+
+          <div class="mt-8 lg:col-start-1 lg:row-start-2 space-y-4">
+            <div id="szandek-sor">
+              <label class="flex items-start gap-3 min-h-[44px] py-1.5 cursor-pointer">
+                <input type="checkbox" id="szandek" name="szandek" class="mt-1 w-5 h-5 flex-none" style="accent-color:#1E3A34" aria-describedby="szandek-hiba">
+                <span class="leading-relaxed">Ha a látványterv tetszik, megrendelem. Tudom, hogy fizetnem csak a jóváhagyás után kell.</span>
+              </label>
+              <p class="hiba" id="szandek-hiba" hidden></p>
+            </div>
+            <div id="fotonyilatkozat-sor" hidden>
+              <label class="flex items-start gap-3 min-h-[44px] py-1.5 cursor-pointer">
+                <input type="checkbox" id="fotonyilatkozat" name="fotonyilatkozat" class="mt-1 w-5 h-5 flex-none" style="accent-color:#1E3A34" aria-describedby="fotonyilatkozat-hiba">
+                <span class="leading-relaxed">A fotón szereplő személy hozzájárult a fotó felhasználásához, és a fotón nem szerepel gyerek.</span>
+              </label>
+              <p class="hiba" id="fotonyilatkozat-hiba" hidden></p>
+            </div>
+            <div>
+              <label class="flex items-start gap-3 min-h-[44px] py-1.5 cursor-pointer">
+                <input type="checkbox" id="adatkezeles-elfogadas" name="adatkezeles-elfogadas" class="mt-1 w-5 h-5 flex-none" style="accent-color:#1E3A34" aria-describedby="adatkezeles-elfogadas-hiba">
+                <span class="leading-relaxed">Elolvastam az <a href="#adatkezeles" class="underline underline-offset-4">Adatkezelési tájékoztatót</a>.</span>
+              </label>
+              <p class="hiba" id="adatkezeles-elfogadas-hiba" hidden></p>
+            </div>
+
+            <p class="hiba" id="kuldes-hiba" role="alert" hidden></p>
+
+            <button type="submit" id="kuldes" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 min-h-[56px] px-8 rounded-sm bg-accent text-white font-medium text-[17px] hover:bg-accent-dark transition-colors duration-200 disabled:opacity-70 disabled:cursor-wait">
+              <svg id="kuldes-toltes" class="toltes w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true" hidden><circle cx="12" cy="12" r="9" stroke="rgba(255,255,255,.35)" stroke-width="3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+              <span id="kuldes-felirat">Kérem az ingyenes látványtervet</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="visszaigazolas" class="mt-10 bg-white border border-line rounded-sm p-6 sm:p-10 max-w-[44rem]" hidden>
+          <h3 id="visszaigazolas-cim" tabindex="-1" class="font-display text-3xl sm:text-4xl"></h3>
+          <dl class="mt-6 grid sm:grid-cols-[11rem_1fr] gap-x-6 gap-y-3 leading-relaxed">
+            <dt class="font-medium">Kért termék</dt><dd id="visszaigazolas-termek" class="text-stone-700"></dd>
+            <dt class="font-medium">Végösszeg</dt><dd id="visszaigazolas-osszeg" class="text-stone-700"></dd>
+            <dt class="font-medium">Következő lépés</dt><dd id="visszaigazolas-lepes" class="text-stone-700"></dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="kisokos" class="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
+      <h2 class="font-display text-4xl sm:text-5xl">Fotózási kisokos</h2>
+      <p class="mt-4 text-lg text-stone-700 max-w-[40rem] leading-relaxed">A szobor annyira lesz pontos, amennyire a fotó. Három dologra figyelj.</p>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <article class="bg-white border border-line rounded-sm p-6">
+          <i data-lucide="sun" class="w-7 h-7 text-accent" aria-hidden="true"></i>
+          <h3 class="mt-4 font-display text-2xl">Jó fényviszonyok</h3>
+          <p class="mt-2 text-stone-700 leading-relaxed">Nappali fényben, ablak mellett fotózz. Ha az arc fele árnyékban van, ott a részletek elvesznek.</p>
+        </article>
+        <article class="bg-white border border-line rounded-sm p-6">
+          <i data-lucide="camera" class="w-7 h-7 text-accent" aria-hidden="true"></i>
+          <h3 class="mt-4 font-display text-2xl">Éles kép</h3>
+          <p class="mt-2 text-stone-700 leading-relaxed">Szemmagasságból, legalább két méterről készítsd. A közeli szelfi torzít: nagy fej, kicsi test lesz belőle.</p>
+        </article>
+        <article class="bg-white border border-line rounded-sm p-6">
+          <i data-lucide="eye" class="w-7 h-7 text-accent" aria-hidden="true"></i>
+          <h3 class="mt-4 font-display text-2xl">Takarásmentes arc és kedvenc</h3>
+          <p class="mt-2 text-stone-700 leading-relaxed">Látsszon minden, ami a szoborra kerül. Ne takarja kéz, takaró vagy másik ember, a kezeket pedig ne vágja le a kép széle.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="gyik" class="border-t border-line">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 py-16 sm:py-24">
+        <h2 class="font-display text-4xl sm:text-5xl">Gyakori kérdések</h2>
+
+        <div class="mt-8 border-t border-line">
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Mennyibe kerül egy szobor fotó alapján?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">Az egyszínű, 15 centi magas szobor egy alakról 14&nbsp;900&nbsp;Ft, két alakról 19&nbsp;900&nbsp;Ft. Ez bevezető ár, 2027. április 18-ig érvényes. A kézzel festett szobor egy alakról 39&nbsp;900&nbsp;Ft-tól, két alakról 59&nbsp;900&nbsp;Ft-tól indul. A 20 centis méret felára 4&nbsp;500&nbsp;Ft. A látványterv ingyenes, a szállítás díját te fizeted.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Mennyi idő az elkészítés és a szállítás?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">A fotó beküldése után 1 munkanapon belül látványtervet kapsz. Az egyszínű szobrot 3, a kézzel festettet 5 munkanapon belül adjuk fel, a látványterv elfogadásától számítva. A 20 centis méret 2 munkanappal több. Ez a szállítási időt nem tartalmazza. Ha több rendelés vár, a pontos feladási napot még a fizetés előtt megírjuk.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Hogyan zajlik a látványterv jóváhagyása?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">A látványterv néhány kép a szobrod 3D modelljéről, több nézetből. E-mailben küldjük, 1 munkanapon belül, ingyen. Ezeken a képeken látod, milyen lesz a szobor, még a nyomtatás előtt. Egy módosítást ingyen kérhetsz. A nyomtatás csak az elfogadás után indul.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Mi történik, ha nem tetszik a látványterv?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">Megírod, min változtassunk, és egy módosított látványtervet készítünk, ingyen. Ha az sem tetszik, a rendelés lezárul, és nem fizetsz semmit. Fizetni csak akkor kell, amikor jóváhagytad a látványtervet. A te jóváhagyásod nélkül semmit nem nyomtatunk.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Milyen fotó megfelelő?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">A legjobb az éles, egyenletesen megvilágított fotó, amely szemmagasságból, legalább két méterről készült. Az arc legyen legalább 800 képpont széles. Látsszon minden, ami a szoborra kerül, például a kezek. A közeli szelfi és a felülről készült kép torzít. Ha a fotó nem alkalmas, másikat kérünk.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Színes lesz a szobor?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">Az alapváltozat egyszínű: egyetlen színű anyagból készül, festés nélkül. Ha színeset szeretnél, két lehetőséged van. A festőkészlettel otthon magad fested ki, 3&nbsp;900&nbsp;Ft felárért. A kézzel festett szobrot mi festjük ki, 39&nbsp;900&nbsp;Ft-tól.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Hogyan festhető ki a szobor a festőkészlettel?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">A festőkészlettel alapozott szobrot kapsz, festékekkel, ecsettel és rövid útmutatóval. Otthon, a saját tempódban fested ki. A készlet az egyszínű szoborhoz kérhető, 3&nbsp;900&nbsp;Ft felárért. A kifesthető mini figura szettben is van festék és ecset.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Mekkora a szobor, és miből készül?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">A szobor alapmérete 150 milliméter, azaz 15 centi magas. Felárért 20 centis méretben is kérhető. PLA nevű műanyagból, 3D nyomtatóval készítjük. Az egyszínű szobor festetlen, és négy szín közül választhatsz: matt csontfehér, fehér márvány, matt hamuszürke vagy bronz.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Készül szobor kutyáról vagy macskáról?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">Igen. Kutyáról, macskáról és más kisállatról is készítünk szobrot fotó alapján, 14&nbsp;900&nbsp;Ft-ért. A legjobb az olyan fotó, amelyen az állat egész teste látszik, szemmagasságból. Az egyszínű szobor a testtartást és a formát adja vissza, a bunda színét és mintáját nem.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Készülhet szobor meglepetésnek, vagy gyerekről?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">Gyerekfotóból egyelőre nem készítünk szobrot. Felnőttről akkor készül szobor, ha a fotón szereplő személy hozzájárult. A rendeléskor erről nyilatkozol. A fotó ugyanis személyes adat, és egy külső szolgáltatóhoz is eljut. Közös ajándékot, amelyről mindketten tudtok, bármikor rendelhetsz. Kisállatról bármikor készülhet szobor.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Mi történik a feltöltött fotóval?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">A fotódat csak a szobrod elkészítéséhez használjuk. A 3D modellt a Meshy nevű külső szolgáltatás készíti, ezért a fotót oda is feltöltjük. A kész szobrod fotóját csak akkor tesszük közzé, ha ehhez külön hozzájárultál. A részleteket az Adatkezelési tájékoztató tartalmazza.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Mi az NFC-címke, és hogyan működik?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">Az NFC-címke egy apró lapka a szobor talpában vagy a kulcstartóban. Megadsz hozzá egy linket, például egy dalt, egy videót vagy egy fotóalbumot. Ha valaki a telefonját a címkéhez érinti, a link megnyílik. A felára 1&nbsp;990&nbsp;Ft. A tartalmat nem mi tároljuk, ezért olyan linket adj meg, amely sokáig elérhető marad.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Hogyan kapom meg, és mennyi a szállítás?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">Három lehetőséged van. Csomagautomatába 1&nbsp;290&nbsp;Ft-ért küldjük. Házhoz, törékeny kezeléssel 3&nbsp;990&nbsp;Ft. Mogyoródon személyesen, időpontra díjmentesen átveheted. A pontos címet a rendelés után írjuk meg.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Visszaküldhetem a szobrot, ha meggondoltam magam?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">Az egyedi, fotó alapján készült szoborra a jogszabály szerint nem jár elállási jog, mert személyre szabott termék. Ezért mutatunk látványtervet a nyomtatás előtt: addig díj nélkül lemondhatod a rendelést. Ha a szobor hibás vagy sérülten érkezik, a szavatossági jogaid megmaradnak, és újat készítünk.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Odaér a szobor Valentin-napra?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">Igen, ha 2027. február 5-ig megrendeled az egyszínű szobrot. A kézzel festett szobor rendelési határideje január 29. A házhoz kért csomagot legkésőbb február 8-án, az automatába kértet február 10-én adjuk fel. A Valentin-napi rendelésekből legfeljebb 10 darabot vállalunk, ebből legfeljebb 3 lehet kézzel festett.</p>
+          </details>
+
+          <details class="border-b border-line">
+            <summary class="flex items-center justify-between gap-4 min-h-[56px] py-3 font-medium text-lg">Mikor lesz rendelhető a litofán?<span class="jel text-2xl leading-none flex-none" aria-hidden="true">+</span></summary>
+            <p class="pb-5 text-stone-700 leading-relaxed">A litofán képkeretet és lámpát még teszteljük, ezért nincs ára, és most nem rendelhető. Az űrlapon válaszd a litofánt, add meg az e-mail-címed, és szólunk, amint elérhető.</p>
+          </details>
+        </div>
+
+        <p class="mt-8"><a href="#kalkulator" class="inline-flex items-center justify-center min-h-[52px] px-7 rounded-sm bg-accent text-white font-medium hover:bg-accent-dark transition-colors duration-200">Ingyenes látványtervet kérek</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="lablec" class="sotet bg-fal-sotet text-stone-300">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-4">
+        <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -1084 6676.3 1124" role="img" aria-label="Emlék3D" class="h-8 w-auto"><g transform="translate(-142.1 -1365.2) scale(12.3550)"><path d="M27 35.5 H17 a5.5 5.5 0 0 0 -5.5 5.5 V105 a5.5 5.5 0 0 0 5.5 5.5 H83 a5.5 5.5 0 0 0 5.5 -5.5 V41 a5.5 5.5 0 0 0 -5.5 -5.5 H73 V40.5 H83 a.5 .5 0 0 1 .5 .5 V105 a.5 .5 0 0 1 -.5 .5 H17 a.5 .5 0 0 1 -.5 -.5 V41 a.5 .5 0 0 1 .5 -.5 H27 Z" fill="#C9A35B"/><g fill="#F6F1E6"><circle cx="50" cy="38" r="12"/><path d="M28 105.5 C28 76 38 56 50 56 C62 56 72 76 72 105.5 Z"/></g></g><g transform="translate(1249.3 0)"><path d="M62 0V-720H192V0ZM124 0V-102.7H580V0ZM124 -319.7V-421H544.7V-319.7ZM124 -617.3V-720H569.3V-617.3ZM782 0V-720H984L1204 -26H1133.3L1352.7 -720H1556V0H1427.7V-677H1448.7L1235 0H1096.3L884 -671H904.3V0ZM1770 0V-720H1900V0ZM1832 0V-102.7H2254V0ZM2449 0V-720H2579V0ZM2511 0V-102.7H2967V0ZM2511 -319.7V-421H2931.7V-319.7ZM2511 -617.3V-720H2956.3V-617.3ZM2736.7 -793H2623.3L2727 -950H2900ZM3169 0V-720H3299V0ZM3263.3 -374 3604 -720H3779L3423.7 -374ZM3620 0 3261.3 -374H3423.7L3799 0ZM4770 0V-104H4955.7Q5037.7 -104 5095.7 -137.2Q5153.7 -170.3 5184.3 -229Q5215 -287.7 5215 -364Q5215 -439.3 5184.7 -496Q5154.3 -552.7 5096.5 -584.3Q5038.7 -616 4955.7 -616H4772V-720H4955.7Q5074 -720 5162 -676.2Q5250 -632.3 5298.5 -551.8Q5347 -471.3 5347 -362Q5347 -252.7 5298 -171.2Q5249 -89.7 5161.5 -44.8Q5074 0 4956.7 0ZM4691 0V-720H4821V0Z" fill="#F6F1E6"/><path d="M4477 0V-720H4347V0ZM4415 0V-102.7H3959V0ZM4415 -319.7V-421H3994.3V-319.7ZM4415 -617.3V-720H3969.7V-617.3Z" fill="#C9A35B"/></g></svg></p>
+        <p class="mt-3 leading-relaxed">Egyedi, 3D nyomtatott szobor fotó alapján, 1 munkanapos látványtervvel.</p>
+        <ul class="mt-5 flex gap-2">
+          <li>
+            <a href="#lablec" aria-label="TikTok" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-stone-600 hover:border-paper transition-colors duration-200">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.3 2.1 1.6 3.6 3.7 3.9v2.9c-1.4 0-2.6-.4-3.7-1.1v5.6c0 3.1-2.4 5.3-5.3 5.3S6 17.4 6 14.6c0-3 2.5-5.4 5.8-5.1v3c-1.5-.3-2.8.7-2.8 2.1 0 1.3 1 2.2 2.2 2.2 1.3 0 2.3-.9 2.3-2.5V3h3z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#lablec" aria-label="Instagram" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-stone-600 hover:border-paper transition-colors duration-200">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#lablec" aria-label="Facebook" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-stone-600 hover:border-paper transition-colors duration-200">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.6V21h2.8z"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h2 class="font-semibold text-paper">Kapcsolat</h2>
+        <ul class="mt-3 space-y-2 leading-relaxed">
+          <li>E-mail: hamarosan</li>
+          <li>Telefon: hamarosan</li>
+          <li>Személyes átvétel: Mogyoród, időpontra</li>
+          <li>Üzemeltető: hamarosan</li>
+          <li>Székhely: hamarosan</li>
+          <li>Nyilvántartási szám: hamarosan</li>
+          <li>Adószám: hamarosan</li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h2 class="font-semibold text-paper">Jogi tudnivalók</h2>
+        <ul class="mt-3 space-y-3 leading-relaxed">
+          <li id="aszf"><span class="text-paper">ÁSZF:</span> a tesztváltozatban még nincs</li>
+          <li id="adatkezeles"><span class="text-paper">Adatkezelési tájékoztató:</span> a tesztváltozatban még nincs</li>
+          <li id="impresszum"><span class="text-paper">Impresszum:</span> a tesztváltozatban még nincs</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js" integrity="sha384-pCpzBAhbUvzob+JhWwO2IDuVvjbxosYZPe/7lSsOKZkaFA1ZrCfu4oSgZrj69AXt" crossorigin="anonymous"></script>
+
+  <script>
+    const PRICING = {
+      szobor: {
+        nev: '3D fotószobor',
+        fotoKotelezo: true,
+        valtozatok: {
+          egy:   { nev: 'Egy alak',  egyszinu: 14900, festett: 39900 },
+          paros: { nev: 'Két alak',  egyszinu: 19900, festett: 59900 }
+        },
+        kivitelek: { egyszinu: 'egyszínű', festett: 'kézzel festett' },
+        meretek: {
+          '15': { nev: '15 cm', felar: 0 },
+          '20': { nev: '20 cm', felar: 4500 }
+        },
+        szinek: ['Matt csontfehér', 'Fehér márvány', 'Matt hamuszürke', 'Bronz'],
+        extrak: {
+          festokeszlet: { nev: 'Festőkészlet', ar: 3900 },
+          nfc:          { nev: 'NFC-címke',    ar: 1990 }
+        },
+        hatarido: { egyszinu: 3, festett: 5, nagyMeretTobblet: 2 }
+      },
+      aprosag: {
+        nev: 'Kreatív apróságok',
+        fotoKotelezo: false,
+        valtozatok: {
+          szett:      { nev: '3 db-os kifesthető mini figura szett festékkel', ar: 3900 },
+          kulcstarto: { nev: 'Névre szóló kisállat-kulcstartó',                ar: 2490 }
+        },
+        extrak: {
+          nfc: { nev: 'NFC-címke', ar: 1990 }
+        },
+        hatarido: 3
+      },
+      litofan: {
+        nev: 'Világító fotós litofán',
+        fotoKotelezo: false,
+        hamarosan: true
+      }
+    };
+
+    const SZALLITAS = {
+      automata:  { nev: 'Szállítás csomagautomatába', ar: 1290 },
+      hazhoz:    { nev: 'Szállítás házhoz, törékeny kezeléssel', ar: 3990 },
+      szemelyes: { nev: 'Személyes átvétel Mogyoródon', ar: 0 }
+    };
+
+    const FOTO_MAX_MB = 10;
+    const FOTO_KITERJESZTESEK = ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif'];
+
+    const NBSP = '\u00A0';
+    const $ = (id) => document.getElementById(id);
+
+    function formatFt(osszeg) {
+      return String(osszeg).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP) + NBSP + 'Ft';
+    }
+
+    function szoveg(elem, ertek) { elem.textContent = ertek; }
+
+    const menuGomb = $('menu-gomb');
+    const mobilMenu = $('mobil-menu');
+
+    function menuAllit(nyitva) {
+      mobilMenu.hidden = !nyitva;
+      menuGomb.setAttribute('aria-expanded', String(nyitva));
+      menuGomb.setAttribute('aria-label', nyitva ? 'Menü bezárása' : 'Menü megnyitása');
+      $('menu-ikon-nyit').hidden = nyitva;
+      $('menu-ikon-zar').hidden = !nyitva;
+    }
+
+    menuGomb.addEventListener('click', () => menuAllit(mobilMenu.hidden));
+    mobilMenu.addEventListener('click', (e) => { if (e.target.closest('a')) menuAllit(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobilMenu.hidden) { menuAllit(false); menuGomb.focus(); }
+    });
+
+    const litoKapcsolo = $('lito-kapcsolo');
+    litoKapcsolo.addEventListener('click', () => {
+      const be = litoKapcsolo.getAttribute('aria-checked') !== 'true';
+      litoKapcsolo.setAttribute('aria-checked', String(be));
+      $('lito').classList.toggle('be', be);
+      szoveg($('lito-allapot'), be ? 'Felkapcsolva: meleg fénnyel átvilágított kép' : 'Lekapcsolva: letisztult fehér dombormű');
+    });
+
+    const urlap = $('urlap');
+    let elozoTipus = 'szobor';
+
+    function kivalasztas() {
+      const e = urlap.elements;
+      return {
+        tipus: e['tipus'].value,
+        szobor: {
+          valtozat: e['szobor-valtozat'].value,
+          kivitel: e['szobor-kivitel'].value,
+          meret: e['szobor-meret'].value,
+          szin: e['szobor-szin'].value,
+          festokeszlet: $('szobor-festokeszlet').checked,
+          nfc: $('szobor-nfc').checked
+        },
+        aprosag: {
+          valtozat: e['aprosag-valtozat'].value,
+          nfc: $('aprosag-nfc').checked
+        },
+        atvetel: $('atvetel').value
+      };
+    }
+
+    function szamol(k) {
+      const tetelek = [];
+      let tol = false;
+      let napok = null;
+      let termek = '';
+
+      if (k.tipus === 'szobor') {
+        const p = PRICING.szobor;
+        const v = p.valtozatok[k.szobor.valtozat];
+        const meret = p.meretek[k.szobor.meret];
+        const festett = k.szobor.kivitel === 'festett';
+        tol = festett;
+        termek = v.nev + ', ' + p.kivitelek[k.szobor.kivitel] + ', ' + meret.nev;
+        tetelek.push({ nev: termek.replace(', ' + meret.nev, ', 15 cm'), ar: v[k.szobor.kivitel], tol: festett });
+        if (meret.felar > 0) tetelek.push({ nev: meret.nev + '-es méret', ar: meret.felar });
+        if (!festett) tetelek.push({ nev: 'Szín: ' + k.szobor.szin, megjegyzes: 'felár nélkül' });
+        if (k.szobor.festokeszlet && !festett) { tetelek.push({ nev: p.extrak.festokeszlet.nev, ar: p.extrak.festokeszlet.ar }); termek += ', festőkészlettel'; }
+        if (k.szobor.nfc) { tetelek.push({ nev: p.extrak.nfc.nev, ar: p.extrak.nfc.ar }); termek += ', NFC-címkével'; }
+        if (!festett) termek += ' (' + k.szobor.szin.toLowerCase() + ')';
+        napok = p.hatarido[k.szobor.kivitel] + (meret.felar > 0 ? p.hatarido.nagyMeretTobblet : 0);
+      } else if (k.tipus === 'aprosag') {
+        const p = PRICING.aprosag;
+        const v = p.valtozatok[k.aprosag.valtozat];
+        termek = v.nev;
+        tetelek.push({ nev: v.nev, ar: v.ar });
+        if (k.aprosag.nfc && k.aprosag.valtozat === 'kulcstarto') { tetelek.push({ nev: p.extrak.nfc.nev, ar: p.extrak.nfc.ar }); termek += ', NFC-címkével'; }
+        napok = p.hatarido;
+      } else {
+        termek = PRICING.litofan.nev + ' (érdeklődés)';
+      }
+
+      const osszeg = tetelek.reduce((s, t) => s + (t.ar || 0), 0);
+      return { tetelek, osszeg, tol, napok, termek, hamarosan: k.tipus === 'litofan' };
+    }
+
+    function vegosszegSzoveg(e) {
+      if (e.hamarosan) return 'Hamarosan';
+      return formatFt(e.osszeg) + (e.tol ? '-tól' : '');
+    }
+
+    function frissit() {
+      const k = kivalasztas();
+      const p = PRICING[k.tipus];
+
+      if (k.tipus !== elozoTipus) {
+        if (elozoTipus === 'szobor') { $('szobor-festokeszlet').checked = false; $('szobor-nfc').checked = false; urlap.elements['szobor-meret'].value = '15'; }
+        if (elozoTipus === 'aprosag') { $('aprosag-nfc').checked = false; }
+        elozoTipus = k.tipus;
+        return frissit();
+      }
+
+      $('panel-szobor').hidden = k.tipus !== 'szobor';
+      $('panel-aprosag').hidden = k.tipus !== 'aprosag';
+      $('panel-litofan').hidden = k.tipus !== 'litofan';
+
+      const festett = k.szobor.kivitel === 'festett';
+      $('szin-mezo').hidden = festett;
+      const keszlet = $('szobor-festokeszlet');
+      keszlet.disabled = festett;
+      if (festett && keszlet.checked) { keszlet.checked = false; return frissit(); }
+      const sv = PRICING.szobor.valtozatok[k.szobor.valtozat];
+      szoveg($('ar-egyszinu'), formatFt(sv.egyszinu));
+      szoveg($('ar-festett'), formatFt(sv.festett) + '-tól');
+
+      const apNfc = $('aprosag-nfc');
+      apNfc.disabled = k.aprosag.valtozat !== 'kulcstarto';
+      if (apNfc.disabled && apNfc.checked) { apNfc.checked = false; return frissit(); }
+
+      const kellNfc = (k.tipus === 'szobor' && k.szobor.nfc) || (k.tipus === 'aprosag' && k.aprosag.nfc);
+      $('nfc-mezo').hidden = !kellNfc;
+
+      szoveg($('foto-jelzes'), p.fotoKotelezo ? '(kötelező)' : '(nem kötelező)');
+      if (!p.fotoKotelezo) hibaTorol('foto');
+
+      $('szandek-sor').hidden = k.tipus === 'litofan';
+      $('fotonyilatkozat-sor').hidden = !fotoFajl;
+      szoveg($('kuldes-felirat'), k.tipus === 'litofan' ? 'Szóljatok, ha rendelhető' : 'Kérem az ingyenes látványtervet');
+
+      const e = szamol(k);
+      const lista = $('osszesito-tetelek');
+      lista.replaceChildren();
+      if (e.hamarosan) {
+        const li = document.createElement('li');
+        li.className = 'text-stone-700 leading-relaxed';
+        li.textContent = 'A litofán még nem rendelhető, ezért nincs ára.';
+        lista.appendChild(li);
+      }
+      e.tetelek.forEach((t) => {
+        const li = document.createElement('li');
+        li.className = 'flex justify-between gap-4' + (t.megjegyzes ? ' text-stone-600' : '');
+        const bal = document.createElement('span');
+        bal.textContent = t.nev;
+        const jobb = document.createElement('span');
+        jobb.className = 'whitespace-nowrap';
+        jobb.textContent = t.megjegyzes ? t.megjegyzes : formatFt(t.ar) + (t.tol ? '-tól' : '');
+        li.append(bal, jobb);
+        lista.appendChild(li);
+      });
+      szoveg($('osszesito-vegosszeg'), vegosszegSzoveg(e));
+
+      const sz = SZALLITAS[k.atvetel];
+      $('osszesito-szallitas').hidden = e.hamarosan;
+      szoveg($('osszesito-szallitas'), sz.ar > 0 ? sz.nev + ': +' + formatFt(sz.ar) : sz.nev + ': díjmentes');
+
+      if (e.napok && k.tipus === 'szobor') szoveg($('hatarido-szobor'), e.napok + ' munkanapon belül');
+    }
+
+    urlap.addEventListener('change', frissit);
+
+    document.querySelectorAll('.termek-cta').forEach((gomb) => {
+      gomb.addEventListener('click', () => {
+        const tipus = gomb.dataset.termek;
+        const valtozat = gomb.dataset.valtozat;
+        if (tipus) urlap.elements['tipus'].value = tipus;
+        if (tipus === 'szobor' && valtozat) urlap.elements['szobor-valtozat'].value = valtozat;
+        if (tipus === 'aprosag' && valtozat) urlap.elements['aprosag-valtozat'].value = valtozat;
+        frissit();
+      });
+    });
+
+    const fotoInput = $('foto');
+    const fotoEjto = $('foto-ejto');
+    let fotoFajl = null;
+    let fotoUrl = null;
+
+    function kiterjesztes(nev) {
+      const i = nev.lastIndexOf('.');
+      return i === -1 ? '' : nev.slice(i + 1).toLowerCase();
+    }
+
+    function fotoEllenoriz(fajl) {
+      if (!FOTO_KITERJESZTESEK.includes(kiterjesztes(fajl.name))) {
+        return 'Ezt a fájltípust nem tudjuk fogadni. JPG, PNG, WebP vagy HEIC képet tölts fel.';
+      }
+      const mb = fajl.size / (1024 * 1024);
+      if (mb > FOTO_MAX_MB) {
+        return 'Ez a fájl ' + mb.toFixed(1).replace('.', ',') + ' MB. Legfeljebb ' + FOTO_MAX_MB + ' MB lehet, válassz kisebb képet.';
+      }
+      return '';
+    }
+
+    function fotoBeallit(fajl) {
+      const hiba = fotoEllenoriz(fajl);
+      if (hiba) { hibaMutat('foto', hiba); return; }
+      hibaTorol('foto');
+      if (fotoUrl) URL.revokeObjectURL(fotoUrl);
+      fotoFajl = fajl;
+
+      const kep = $('foto-kep');
+      const ikon = $('foto-fajlikon');
+      const csakNev = () => { kep.hidden = true; ikon.hidden = false; };
+      if (['heic', 'heif'].includes(kiterjesztes(fajl.name))) {
+        fotoUrl = null;
+        csakNev();
+      } else {
+        fotoUrl = URL.createObjectURL(fajl);
+        kep.onerror = csakNev;
+        kep.onload = () => { kep.hidden = false; ikon.hidden = true; };
+        kep.src = fotoUrl;
+        kep.hidden = false; ikon.hidden = true;
+      }
+      szoveg($('foto-nev'), fajl.name);
+      szoveg($('foto-meret'), (fajl.size / (1024 * 1024)).toFixed(1).replace('.', ',') + ' MB');
+      $('foto-elonezet').hidden = false;
+      fotoEjto.hidden = true;
+      frissit();
+    }
+
+    function fotoTorol() {
+      if (fotoUrl) URL.revokeObjectURL(fotoUrl);
+      fotoFajl = null; fotoUrl = null;
+      fotoInput.value = '';
+      $('fotonyilatkozat').checked = false;
+      $('foto-elonezet').hidden = true;
+      fotoEjto.hidden = false;
+      frissit();
+      fotoEjto.focus();
+    }
+
+    fotoEjto.addEventListener('click', () => fotoInput.click());
+    fotoEjto.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fotoInput.click(); }
+    });
+    ['dragenter', 'dragover'].forEach((ev) => fotoEjto.addEventListener(ev, (e) => {
+      e.preventDefault(); fotoEjto.classList.add('border-accent');
+    }));
+    ['dragleave', 'drop'].forEach((ev) => fotoEjto.addEventListener(ev, (e) => {
+      e.preventDefault(); fotoEjto.classList.remove('border-accent');
+    }));
+    fotoEjto.addEventListener('drop', (e) => {
+      const fajl = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (fajl) fotoBeallit(fajl);
+    });
+    fotoInput.addEventListener('change', (e) => {
+      e.stopPropagation();
+      if (fotoInput.files && fotoInput.files[0]) fotoBeallit(fotoInput.files[0]);
+    });
+    $('foto-csere').addEventListener('click', () => fotoInput.click());
+    $('foto-torles').addEventListener('click', fotoTorol);
+
+    function hibaMutat(mezoId, uzenet) {
+      const hiba = $(mezoId + '-hiba');
+      hiba.textContent = uzenet;
+      hiba.hidden = false;
+      const mezo = mezoId === 'foto' ? fotoEjto : $(mezoId);
+      if (mezo) mezo.setAttribute('aria-invalid', 'true');
+    }
+
+    function hibaTorol(mezoId) {
+      const hiba = $(mezoId + '-hiba');
+      if (!hiba) return;
+      hiba.hidden = true;
+      hiba.textContent = '';
+      const mezo = mezoId === 'foto' ? fotoEjto : $(mezoId);
+      if (mezo) mezo.removeAttribute('aria-invalid');
+    }
+
+    function ellenoriz() {
+      const k = kivalasztas();
+      const hibak = [];
+      const nfcLink = $('nfc-link').value.trim();
+      const nev = $('nev').value.trim();
+      const email = $('email').value.trim();
+      const telefon = $('telefon').value.trim();
+
+      if (!$('nfc-mezo').hidden && nfcLink && !/^https?:\/\/\S+\.\S+/i.test(nfcLink)) {
+        hibak.push(['nfc-link', 'Ez nem tűnik linknek. Így kezdődjön: https://']);
+      }
+      if (PRICING[k.tipus].fotoKotelezo && !fotoFajl) {
+        hibak.push(['foto', 'A szoborhoz fotó kell. Tölts fel egy JPG, PNG, WebP vagy HEIC képet.']);
+      }
+      if (!nev) {
+        hibak.push(['nev', 'Írd be a neved, hogy tudjuk, kinek készül a látványterv.']);
+      }
+      if (!email) {
+        hibak.push(['email', 'Írd be az e-mail-címed, ide küldjük a látványtervet.']);
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        hibak.push(['email', 'Ez nem tűnik érvényes e-mail-címnek. Ilyen formában írd: nev@pelda.hu']);
+      }
+      const szamjegyek = telefon.replace(/\D/g, '');
+      if (!telefon) {
+        hibak.push(['telefon', 'Írd be a telefonszámod, hogy kérdés esetén elérjünk.']);
+      } else if (!/^[+\d][\d\s\/().-]*$/.test(telefon) || szamjegyek.length < 9 || szamjegyek.length > 15) {
+        hibak.push(['telefon', 'A telefonszám 9–15 számjegyből álljon, például +36 30 123 4567.']);
+      }
+      if (k.tipus !== 'litofan' && !$('szandek').checked) {
+        hibak.push(['szandek', 'Jelöld be, hogy tetszés esetén megrendeled. Fizetned csak a jóváhagyás után kell.']);
+      }
+      if (fotoFajl && !$('fotonyilatkozat').checked) {
+        hibak.push(['fotonyilatkozat', 'Jelöld be a nyilatkozatot. E nélkül nem dolgozhatunk a fotóval.']);
+      }
+      if (!$('adatkezeles-elfogadas').checked) {
+        hibak.push(['adatkezeles-elfogadas', 'Jelöld be, hogy elolvastad az Adatkezelési tájékoztatót.']);
+      }
+      return hibak;
+    }
+
+    ['nev', 'email', 'telefon', 'nfc-link'].forEach((id) => $(id).addEventListener('input', () => hibaTorol(id)));
+    ['szandek', 'fotonyilatkozat', 'adatkezeles-elfogadas'].forEach((id) => $(id).addEventListener('change', () => hibaTorol(id)));
+
+
+    function submitOrder(formData) {
+      return new Promise((resolve) => {
+        window.setTimeout(() => resolve({ ok: true }), 900);
+      });
+    }
+
+    function toltesAllit(tolt) {
+      const gomb = $('kuldes');
+      gomb.disabled = tolt;
+      gomb.setAttribute('aria-busy', String(tolt));
+      $('kuldes-toltes').hidden = !tolt;
+      if (tolt) szoveg($('kuldes-felirat'), 'Küldjük…'); else frissit();
+    }
+
+    urlap.addEventListener('submit', async (esemeny) => {
+      esemeny.preventDefault();
+      $('kuldes-hiba').hidden = true;
+
+      ['nfc-link', 'foto', 'nev', 'email', 'telefon', 'szandek', 'fotonyilatkozat', 'adatkezeles-elfogadas'].forEach(hibaTorol);
+      const hibak = ellenoriz();
+      hibak.forEach(([id, uzenet]) => hibaMutat(id, uzenet));
+      if (hibak.length > 0) {
+        const elso = hibak[0][0] === 'foto' ? (fotoEjto.hidden ? $('foto-csere') : fotoEjto) : $(hibak[0][0]);
+        elso.focus();
+        return;
+      }
+
+      const k = kivalasztas();
+      const eredmeny = szamol(k);
+      const formData = new FormData(urlap);
+      formData.delete('foto');
+      if (fotoFajl) formData.set('foto', fotoFajl, fotoFajl.name);
+      formData.set('termek', eredmeny.termek);
+      formData.set('vegosszeg', String(eredmeny.osszeg));
+
+      toltesAllit(true);
+      try {
+        await submitOrder(formData);
+        visszaigazol(k, eredmeny);
+      } catch (hiba) {
+        const h = $('kuldes-hiba');
+        h.textContent = 'A küldés nem sikerült. Ellenőrizd az internetkapcsolatot, és próbáld újra.';
+        h.hidden = false;
+        toltesAllit(false);
+      }
+    });
+
+    function visszaigazol(k, eredmeny) {
+      const nev = $('nev').value.trim();
+      const email = $('email').value.trim();
+      const litofan = k.tipus === 'litofan';
+      szoveg($('visszaigazolas-cim'), litofan ? 'Köszönjük, ' + nev + '! Feljegyeztük az érdeklődésed.' : 'Köszönjük, ' + nev + '! Megkaptuk a kérésed.');
+      szoveg($('visszaigazolas-termek'), eredmeny.termek);
+      szoveg($('visszaigazolas-osszeg'), litofan ? 'A litofánnak még nincs ára.' : vegosszegSzoveg(eredmeny) + ', a szállítási díj nélkül');
+      szoveg($('visszaigazolas-lepes'), litofan
+        ? 'Szólunk a(z) ' + email + ' címen, amint a litofán rendelhető.'
+        : '1 munkanapon belül e-mailben küldjük a látványtervet a(z) ' + email + ' címre. Fizetned csak akkor kell, ha jóváhagytad.');
+      urlap.hidden = true;
+      $('visszaigazolas').hidden = false;
+      $('visszaigazolas-cim').focus();
+    }
+
+    if (window.lucide) window.lucide.createIcons();
+    frissit();
+  </script>
+</body>
+</html>
